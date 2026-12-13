@@ -1,0 +1,52 @@
+/* The page is a dark frame around the lake; the canvas keeps its 1280x800
+   proportions and scales to fit whatever window it is given. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #101a26;
+  background: radial-gradient(1200px 700px at 50% 30%, #1c2c3e 0%, #101a26 70%);
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f4ecd8;
+}
+
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+}
+
+#lake {
+  width: min(1280px, 99vw, calc((100vh - 58px) * 1.6));
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(246, 215, 110, 0.25);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#fallback {
+  margin: 0;
+  max-width: 900px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(244, 236, 216, 0.72);
+}
+
+#fallback strong {
+  color: #f6d76e;
+}
